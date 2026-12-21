@@ -4,6 +4,10 @@
 
 A [miracle-wm](https://github.com/mattkae/miracle-wm) plugin that gradually shades the screen toward warm orange overnight to reduce blue light. The tint ramps up between 6pm and 9pm, is strongest from 9pm to 6am, and fades out between 6am and 8am.
 
+## Requirements
+
+- miracle-wm 0.13.0 or newer.
+
 ## Installation
 
 Download and install the latest stable build:
