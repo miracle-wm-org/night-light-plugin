@@ -2,15 +2,15 @@ use miracle_plugin::plugin::{set_screen_shader, Plugin};
 
 /// Full-screen GLSL post-process that shades the screen toward orange overnight.
 ///
-/// `tex` and `timeOfDay` are pre-declared by the compositor wrapper, so they are
-/// used here without redeclaration. `timeOfDay` is seconds since local midnight
-/// and is updated every frame, so the orange intensity is recomputed live.
+/// `src` and `u_time_of_day` are provided by the compositor, so they are used here
+/// without redeclaration. `u_time_of_day` is seconds since local midnight and is
+/// updated every frame, so the orange intensity is recomputed live.
 const NIGHT_LIGHT_SHADER: &str = r#"
-vec4 sample_to_rgba(in vec2 texcoord) {
-    vec4 color = texture2D(tex, texcoord);
+vec4 effect(vec2 uv) {
+    vec4 color = src(uv);
 
     // Hours since local midnight, [0, 24)
-    float h = timeOfDay / 3600.0;
+    float h = u_time_of_day / 3600.0;
 
     // Orange shading intensity in [0, 1]:
     //   08:00-18:00 : 0       (daytime, no shading)
